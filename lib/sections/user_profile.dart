@@ -188,7 +188,7 @@ class _UserProfileCardState extends State<UserProfileCard> {
         Switch(
           value: value,
           onChanged: onChanged,
-          activeColor: Colors.green,
+          activeThumbColor: Colors.green,
         ),
       ],
     );

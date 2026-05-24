@@ -12,6 +12,26 @@
 .swiftpm/
 migrate_working_dir/
 
+# Environment / local secrets
+.env
+.env.*
+!.env.example
+*.keystore
+*.jks
+key.properties
+
+# Generated Firebase config with project keys
+android/app/google-services.json
+ios/Runner/GoogleService-Info.plist
+macos/Runner/GoogleService-Info.plist
+lib/firebase_options.dart
+
+# Firebase local output
+.firebase/
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+
 # IntelliJ related
 *.iml
 *.ipr
@@ -22,6 +42,7 @@ migrate_working_dir/
 # VS Code which you may wish to be included in version control, so this line
 # is commented out by default.
 #.vscode/
+.vscode/
 
 # Flutter/Dart/Pub related
 **/doc/api/
@@ -33,6 +54,10 @@ migrate_working_dir/
 .pub/
 /build/
 
+# Local platform configuration
+android/local.properties
+ios/Flutter/flutter_export_environment.sh
+
 # Symbolication related
 app.*.symbols
 
@@ -43,3 +68,20 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Android build artifacts
+android/.gradle/
+android/build/
+android/app/build/
+
+# iOS/macOS build artifacts
+ios/Pods/
+ios/.symlinks/
+ios/build/
+macos/Pods/
+macos/.symlinks/
+macos/build/
+
+# Desktop build artifacts
+linux/build/
+windows/build/

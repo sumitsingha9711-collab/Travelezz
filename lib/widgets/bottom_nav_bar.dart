@@ -1,58 +1,47 @@
 import 'package:flutter/material.dart';
-import 'package:google_nav_bar/google_nav_bar.dart';
-import 'package:travellzz/screens/home_scree.dart';
-import 'package:travellzz/screens/incidents_screen.dart';
-import 'package:travellzz/screens/maps_screen.dart';
-import 'package:travellzz/screens/profile_screen.dart';
+import 'package:travellzz/screens/dashboard_screen.dart';
+import 'package:travellzz/screens/geofencing_screen.dart';
+import 'package:travellzz/screens/panic_screen.dart';
+import 'package:travellzz/screens/qr_code_screen.dart';
 
-
-
-
-
-class BottomNavigation extends StatefulWidget {
-  const BottomNavigation({super.key});
+class BottomNavBar extends StatefulWidget {
+  const BottomNavBar({super.key});
 
   @override
-  State<BottomNavigation> createState() => _BottomNavigation();
+  State<BottomNavBar> createState() => _BottomNavBarState();
 }
 
-
-class _BottomNavigation extends State<BottomNavigation>{
+class _BottomNavBarState extends State<BottomNavBar> {
   int _selectedIndex = 0;
-  List <Widget> screens = const [
-    HomeScreen(),
-    MapsScreen(),
-    IncidentsScreen(),
-    ProfileScreen(),
+
+  final List<Widget> _pages = const [
+    DashboardScreen(),
+    GeofencingScreen(),
+    PanicScreen(),
+    QRCodeScreen(),
   ];
 
+  void _onItemTapped(int index) {
+    setState(() {
+      _selectedIndex = index;
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
-      body: screens[_selectedIndex],
-      bottomNavigationBar: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 10, 16, 26),
-        child: GNav(
-          duration: Duration(milliseconds: 400),
-          selectedIndex: _selectedIndex,
-          tabBackgroundColor: Colors.grey[100]!,
-          activeColor: Colors.green,
-          gap: 8,
-          padding: const EdgeInsets.all(16),
-          onTabChange: (index) => {
-            setState(() {
-              _selectedIndex = index;
-            }),
-          },
-          tabs: [
-            GButton(icon: Icons.home_outlined, text: 'Home'),
-            GButton(icon: Icons.map, text: 'Maps'),
-            GButton(icon: Icons.flag, text: 'Incidents'),
-            GButton(icon: Icons.person_2_outlined, text: 'Profile')
-          ],
-        ),
+      body: _pages[_selectedIndex],
+      bottomNavigationBar: BottomNavigationBar(
+        currentIndex: _selectedIndex,
+        onTap: _onItemTapped,
+        type: BottomNavigationBarType.fixed,
+        items: const [
+          BottomNavigationBarItem(
+              icon: Icon(Icons.dashboard), label: 'Dashboard'),
+          BottomNavigationBarItem(icon: Icon(Icons.map), label: 'Geofencing'),
+          BottomNavigationBarItem(icon: Icon(Icons.warning), label: 'Panic'),
+          BottomNavigationBarItem(icon: Icon(Icons.qr_code), label: 'QR Code'),
+        ],
       ),
     );
   }
